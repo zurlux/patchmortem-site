@@ -535,7 +535,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <div class="sl-n">1</div>
         <div class="sl-b">
           <h3>Signal ingestion</h3>
-          <p>The PatchMortem agent captures failure signals from SCCM, Intune, ManageEngine, NinjaOne, or your Ansible playbook &mdash; error codes, event logs, failed components, and the raw log excerpt.</p>
+          <p>The PatchMortem agent captures failure signals from Intune, ManageEngine, NinjaOne, NinjaOne, or your Ansible playbook &mdash; error codes, event logs, failed components, and the raw log excerpt.</p>
           <span class="sl-code">POST /api/v1/classify</span>
         </div>
       </div>
@@ -543,7 +543,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <div class="sl-n">2</div>
         <div class="sl-b">
           <h3>Semantic classification</h3>
-          <p>A 4-stage classifier pipeline matches the signal against 215 known patch failure patterns using vector similarity search against our errata corpus. Confidence 0.95+ on first match.</p>
+          <p>A 4-stage classifier pipeline matches the signal against a curated corpus of known patch failure patterns using vector similarity search, and attaches a confidence score to every match.</p>
           <span class="sl-code">CLUSTER_RESOURCE:NODE_EVICTED &middot; 0.947</span>
         </div>
       </div>
@@ -551,7 +551,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <div class="sl-n">3</div>
         <div class="sl-b">
           <h3>Risk-aware action vector</h3>
-          <p>Asset risk tier, compliance scope (PCI-DSS, RBI, SEBI), cluster role, and snapshot availability determine whether to auto-remediate, freeze for approval, or escalate to change board.</p>
+          <p>Asset risk tier, compliance scope (PCI-DSS, RBI, SEBI), cluster role, and snapshot availability determine who must approve the rollback: a named approver, or the change board for high-risk assets.</p>
           <span class="sl-code">HIGH risk &middot; CHANGE_BOARD required</span>
         </div>
       </div>
@@ -574,7 +574,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <p>A real incident on a Windows Failover Clustering node, from the first failure signal through to a verified audit record.</p>
 
       <table class="spec-table">
-        <tr><td>Asset</td><td>ibk-prod-app-01.corp.local</td></tr>
+        <tr><td>Asset</td><td>dbk-prod-app-01.corp.local</td></tr>
         <tr><td>Operating system</td><td>Windows Server 2022</td></tr>
         <tr><td>Patch</td><td>KB5034441</td></tr>
         <tr><td>Risk tier</td><td>HIGH &middot; WSFC ACTIVE</td></tr>
@@ -585,7 +585,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <h3>Raw signal from the Go agent</h3>
       <div class="sl-code" style="display:block;line-height:2">lsass.exe terminated &middot; error 0x800f0922<br>patch: KB5034441 &middot; os: Windows Server 2022<br>node: WSFC ACTIVE &middot; CBS partial state detected<br>failed_component: TrustedInstaller &middot; WinSxS</div>
 
-      <h3>Vector similarity &mdash; 215 failure patterns searched</h3>
+      <h3>Vector similarity &mdash; failure-pattern corpus searched</h3>
       <table class="spec-table">
         <tr><td>SERVICE_CRASH:PERMISSION</td><td>80.96% &nbsp; <span class="pill pill-teal">Selected</span></td></tr>
         <tr><td>CORRUPTED_PACKAGE:INCOMPLETE</td><td>62.1% &nbsp; <span class="pill pill-amber">Alt</span></td></tr>
@@ -600,7 +600,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <table class="spec-table">
         <tr><td>14:32:08</td><td>Failure detected &middot; lsass.exe 0x800f0922 &middot; agent signal received, WSFC ACTIVE identified</td></tr>
         <tr><td>14:32:50</td><td>AI classification &middot; SERVICE_CRASH:PERMISSION &middot; confidence 80.96% &middot; rollback: SNAPSHOT</td></tr>
-        <tr><td>14:33:01</td><td>Topology check &middot; WSFC validated &middot; PASSIVE node ibk-prod-app-02 confirmed healthy</td></tr>
+        <tr><td>14:33:01</td><td>Topology check &middot; cluster role from asset record &middot; peer node dbk-prod-app-02 recorded as PASSIVE</td></tr>
         <tr><td>14:38:20</td><td>Change board approved &middot; four-eyes approval enforced &middot; logged to audit chain</td></tr>
         <tr><td>14:40:15</td><td>Snapshot restored &middot; cluster rejoined &middot; total remediation time 8m 7s</td></tr>
       </table>
@@ -630,7 +630,7 @@ nav .nav-links a.active{color:var(--ink2)}
     <h2>See it working on your environment</h2>
     <p>30-minute live demo on your actual patch management setup. No slides. No vendor pitch.</p>
     <div class="cta-btns">
-      <a class="btn btn-lg btn-on-dark btn-a" href="contact.html" data-pm="trial">Start free trial</a>
+      <a class="btn btn-lg btn-on-dark btn-a" href="contact.html" data-pm="trial">Request a pilot</a>
       <a class="btn btn-lg btn-outline-dark btn-a" href="contact.html" data-pm="demo">Schedule a 1:1 demo</a>
     </div>
   </div>
@@ -646,12 +646,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <span class="footer-logo-txt">Patch<em>Mortem</em></span>
       </div>
       <p class="footer-tagline">Automated patch remediation for Indian enterprise BFSI. Deployed on AWS ap-south-1. RBI, SEBI &amp; IRDAI aligned.</p>
-      <div class="footer-badges">
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">SOC 2</div><div class="footer-badge-back">SOC 2</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">PCI DSS</div><div class="footer-badge-back">PCI DSS</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">HIPAA</div><div class="footer-badge-back">HIPAA</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">RBI 2023</div><div class="footer-badge-back">RBI 2023</div></div></div>
-      </div>
+      <div class="footer-badges"><span style="font-size:12px;opacity:.75">No third-party certifications yet &middot; SOC 2 Type I planned</span></div>
     </div>
     <div class="footer-col">
       <h4>Product</h4>
@@ -668,7 +663,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <ul>
         <li><a href="banking-bfsi.html">Banking &amp; BFSI</a></li>
         <li><a href="msps.html">MSPs</a></li>
-        <li><a href="pricing.html">On-premise</a></li>
+        <li><a href="pricing.html">Private deployment</a></li>
         <!-- <li><a href="contact.html" data-pm="aws">AWS Marketplace</a></li> -->
       </ul>
     </div>
@@ -691,7 +686,7 @@ nav .nav-links a.active{color:var(--ink2)}
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot;<!-- AWS Marketplace Partner &middot;--> SOC 2 Type I In Progress</div>
+    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot;<!-- AWS Marketplace Partner &middot;--> SOC 2 Type I planned</div>
     <div class="footer-links2">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>

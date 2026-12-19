@@ -110,13 +110,19 @@
         </tr>
         <tr>
           <td><strong>Anthropic</strong></td>
-          <td>AI-powered patch failure classification</td>
+          <td>AI-assisted patch failure classification (anonymised data only, only if the customer opts in)</td>
           <td>United States</td>
           <td><a class="inline" href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Anthropic Privacy</a></td>
         </tr>
         <tr>
+          <td><strong>Groq</strong></td>
+          <td>AI assistant in the dashboard (anonymised data only, only if the customer opts in)</td>
+          <td>United States</td>
+          <td><a class="inline" href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">Groq Privacy</a></td>
+        </tr>
+        <tr>
           <td><strong>Pinecone</strong></td>
-          <td>Vector search for failure pattern matching</td>
+          <td>Legacy vector index (no customer data sent; being retired in favour of PostgreSQL in ap-south-1)</td>
           <td>United States</td>
           <td><a class="inline" href="https://www.pinecone.io/privacy/" target="_blank" rel="noopener">Pinecone Privacy</a></td>
         </tr>
@@ -134,7 +140,7 @@
       <li><strong>At rest:</strong> AES-256 encryption for all stored data on AWS RDS and S3</li>
       <li><strong>Audit integrity:</strong> HMAC-SHA256 chained audit records ensuring tamper-evidence</li>
       <li><strong>Access controls:</strong> Role-based access (IT_ADMIN, ENGINEER, VIEWER), session timeouts, CSRF protection</li>
-      <li><strong>Vulnerability management:</strong> Annual Vulnerability Assessment and Penetration Testing (VAPT) by an accredited firm</li>
+      <li><strong>Vulnerability management:</strong> Vulnerability Assessment and Penetration Testing (VAPT) by a CERT-In-empanelled firm: first assessment planned before general availability, then annually</li>
     </ul>
 
     <h2>9. Audit Trail Immutability</h2>

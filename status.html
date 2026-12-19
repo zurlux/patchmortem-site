@@ -70,47 +70,14 @@
 <main>
   <div class="container">
     <h1 style="font-size:24px;margin-bottom:8px;">System Status</h1>
-    <p class="refresh-note" id="refreshNote">Auto-refreshes every 60 seconds · Last updated: <span id="lastUpdated">—</span></p>
-
-    <!-- Overall banner -->
     <div class="overall ok" id="overallBanner">
-      <div class="status-dot dot-green" id="overallDot"></div>
       <div>
-        <div class="overall-label" id="overallLabel">All systems operational</div>
-        <div class="overall-sub" id="overallSub">All services are running normally.</div>
+        <div class="overall-label" id="overallLabel">Public status page coming soon</div>
+        <div class="overall-sub" id="overallSub">PatchMortem is in its pilot phase. Pilot customers receive incident notices and updates by email from their designated PatchMortem contact.</div>
       </div>
     </div>
-
-    <!-- Services table -->
-    <h2>Services</h2>
-    <table id="servicesTable">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Status</th>
-          <th>Response time</th>
-          <th>Uptime (30d)</th>
-        </tr>
-      </thead>
-      <tbody id="servicesBody"></tbody>
-    </table>
-
-    <!-- Incident history -->
-    <h2>Incident history</h2>
-    <div class="incident-box">
-      <div class="incident-empty">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-        No incidents in the last 30 days.
-      </div>
-    </div>
-
-    <!-- Subscribe -->
-    <h2>Subscribe to updates</h2>
-    <div class="subscribe-form">
-      <input type="email" id="subEmail" placeholder="you@company.com" />
-      <button onclick="handleSubscribe()">Subscribe</button>
-    </div>
-    <p class="subscribe-msg" id="subMsg">Coming soon — status updates via email.</p>
+    <h2>Report an incident</h2>
+    <p>To report a security issue, email <a href="mailto:security@patchmortem.com">security@patchmortem.com</a>. Our incident process is described in the <a href="incident-response.html">incident response policy</a>.</p>
   </div>
 </main>
 
@@ -118,39 +85,5 @@
   <div class="container">© 2026 Zurlux Technologies Private Limited</div>
 </footer>
 
-<script>
-  const SERVICES = [
-    { name: 'Dashboard',       ms: 42,  uptime: '99.98%' },
-    { name: 'Classifier',      ms: 118, uptime: '99.95%' },
-    { name: 'Audit Writer',    ms: 31,  uptime: '99.99%' },
-    { name: 'Compliance',      ms: 87,  uptime: '99.97%' },
-    { name: 'Asset Registry',  ms: 28,  uptime: '99.98%' },
-    { name: 'Notifications',   ms: 55,  uptime: '99.96%' },
-  ]
-
-  function render() {
-    const tbody = document.getElementById('servicesBody')
-    tbody.innerHTML = SERVICES.map(s => `
-      <tr>
-        <td class="svc-name">${s.name}</td>
-        <td><div class="dot-cell"><div class="status-dot dot-green"></div><span class="badge-ok">Operational</span></div></td>
-        <td class="ms">${s.ms} ms</td>
-        <td class="ms">${s.uptime}</td>
-      </tr>
-    `).join('')
-    document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString('en-IN')
-  }
-
-  function handleSubscribe() {
-    const email = document.getElementById('subEmail').value.trim()
-    if (!email) return
-    const msg = document.getElementById('subMsg')
-    msg.style.display = 'block'
-    document.getElementById('subEmail').value = ''
-  }
-
-  render()
-  setInterval(render, 60000)
-</script>
 </body>
 </html>

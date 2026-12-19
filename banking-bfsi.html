@@ -532,7 +532,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <p>Enterprise patch management has a gap: the tools that deploy patches do not handle failures. SCCM, Intune, and Ansible will all tell you a patch failed. None of them tell you why, and none of them will put the server back the way it was.</p>
       <p>In regulated environments the consequences compound. A failed patch on a production cluster means an outage. An outage during a change window means a compliance finding. A compliance finding means an RBI audit observation. The chain is well understood by every VP of IT Operations in Indian banking. The tooling to break it did not exist.</p>
 
-      <div class="callout"><p>PatchMortem was built to close that gap: automated classification, automated rollback, and a cryptographic audit trail that an RBI inspector can read without logging into your infrastructure.</p></div>
+      <div class="callout"><p>PatchMortem was built to close that gap: automated classification, approval-gated rollback planning, and a cryptographic audit trail that an RBI inspector can read without logging into your infrastructure.</p></div>
 
       <h2>Built for the Indian regulatory environment</h2>
       <p>PatchMortem is designed ground-up against RBI IT Framework 2023, the SEBI Cyber Security Circular, and IRDAI Information Security Guidelines &mdash; not adapted from a Western product after the fact. All customer data is stored and processed in AWS ap-south-1 (Mumbai).</p>
@@ -581,14 +581,14 @@ nav .nav-links a.active{color:var(--ink2)}
       <p>Most patch failures in a bank happen on the systems that matter most: failover clusters running core banking, payments, and database workloads. PatchMortem detects cluster topology before it takes any action.</p>
       <table class="spec-table">
         <tr><td>Windows</td><td>Windows Failover Clustering (WSFC) &mdash; ACTIVE and PASSIVE node roles identified before remediation</td></tr>
-        <tr><td>Linux</td><td>Pacemaker cluster state validated prior to any package action</td></tr>
-        <tr><td>Database</td><td>SQL Server Always On availability groups detected; replica health confirmed</td></tr>
+        <tr><td>Linux</td><td>Cluster role recorded per asset and shown to approvers before any package action</td></tr>
+        <tr><td>Database</td><td>Cluster role recorded per asset; live replica-health checks are on the roadmap</td></tr>
         <tr><td>Load balancing</td><td>Network Load Balancing membership checked before a node is taken out of service</td></tr>
       </table>
-      <div class="callout"><p>Quorum is checked before remediation, and peer nodes are held. A rollback should never take out the cluster it was meant to protect.</p></div>
+      <div class="callout"><p>Rollbacks on clustered hosts always go to a named approver with the node&#39;s cluster role shown. Live quorum checks are on the roadmap. A rollback should never take out the cluster it was meant to protect.</p></div>
 
       <h2>Deployment in a bank</h2>
-      <p>The PatchMortem agent is a code-signed binary that collects patch state and servicing logs. It initiates outbound TLS only &mdash; there is no inbound listener and no open port on your estate. Remediation is off until you enable it, per policy, per host group.</p>
+      <p>The PatchMortem agent collects patch state and servicing logs. Linux packages are signed (Sigstore) with published checksums; Windows Authenticode signing will be in place before the Windows agent ships. It initiates outbound TLS only &mdash; there is no inbound listener and no open port on your estate. Remediation is off until you enable it, per policy, per host group.</p>
       <p>Full detail on agent behaviour, encryption, access control, and audit chain integrity is on the <a href="security.html">security page</a>.</p>
 
       <h2>How a bank evaluates this</h2>
@@ -619,12 +619,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <span class="footer-logo-txt">Patch<em>Mortem</em></span>
       </div>
       <p class="footer-tagline">Automated patch remediation for Indian enterprise BFSI. Deployed on AWS ap-south-1. RBI, SEBI &amp; IRDAI aligned.</p>
-      <div class="footer-badges">
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">SOC 2</div><div class="footer-badge-back">SOC 2</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">PCI DSS</div><div class="footer-badge-back">PCI DSS</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">HIPAA</div><div class="footer-badge-back">HIPAA</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">RBI 2023</div><div class="footer-badge-back">RBI 2023</div></div></div>
-      </div>
+      <div class="footer-badges"><span style="font-size:12px;opacity:.75">No third-party certifications yet &middot; SOC 2 Type I planned</span></div>
     </div>
     <div class="footer-col">
       <h4>Product</h4>
@@ -641,7 +636,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <ul>
         <li><a href="banking-bfsi.html">Banking &amp; BFSI</a></li>
         <li><a href="msps.html">MSPs</a></li>
-        <li><a href="pricing.html">On-premise</a></li>
+        <li><a href="pricing.html">Private deployment</a></li>
         <!--<li><a href="contact.html" data-pm="aws">AWS Marketplace</a></li>-->
       </ul>
     </div>
@@ -664,7 +659,7 @@ nav .nav-links a.active{color:var(--ink2)}
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot;<!-- AWS Marketplace Partner &middot;--> SOC 2 Type I In Progress</div>
+    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot;<!-- AWS Marketplace Partner &middot;--> SOC 2 Type I planned</div>
     <div class="footer-links2">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
