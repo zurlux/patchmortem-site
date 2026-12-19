@@ -532,8 +532,8 @@ nav .nav-links a.active{color:var(--ink2)}
     <div class="grid3">
       <div class="gcard" data-reveal>
         <h3>Semantic Patch Failure Classifier</h3>
-        <p>4-stage pipeline: extraction &rarr; vector match &rarr; LLM fallback &rarr; risk overlay. 215 known failure patterns across Windows, RHEL, Ubuntu, K8s, VMware ESXi, SQL Server, and Oracle.</p>
-        <div class="tagline">STAGE2 &middot; 0.95 confidence</div>
+        <p>4-stage pipeline: extraction &rarr; vector match &rarr; LLM fallback &rarr; risk overlay. A curated corpus of known failure patterns across Windows, RHEL, Ubuntu, K8s, VMware ESXi, SQL Server, and Oracle.</p>
+        <div class="tagline">Confidence score on every match</div>
       </div>
       <div class="gcard" data-reveal class="d1">
         <h3>HMAC-Chained Audit Trail</h3>
@@ -546,9 +546,9 @@ nav .nav-links a.active{color:var(--ink2)}
         <div class="tagline">PCI-DSS &middot; RBI &middot; SEBI &middot; IRDAI</div>
       </div>
       <div class="gcard" data-reveal>
-        <h3>Automated Rollback Engine</h3>
-        <p>Executes SNAPSHOT restore, PACKAGE_UNINSTALL, CLUSTER_RESOURCE_REPAIR, KERNEL_ROLLBACK, and 60+ other rollback methods based on what the classifier determines &mdash; not what your L2 engineer guesses.</p>
-        <div class="tagline">60+ rollback methods</div>
+        <h3>Approval-Gated Rollback Engine</h3>
+        <p>Recommends snapshot restore, package uninstall or a guided manual procedure based on what the classifier determines, and routes it to a named approver. Dry run during the pilot phase.</p>
+        <div class="tagline">Human approval on every rollback</div>
       </div>
       <div class="gcard" data-reveal>
         <h3>Predictive Failure Intelligence</h3>
@@ -557,8 +557,8 @@ nav .nav-links a.active{color:var(--ink2)}
       </div>
       <div class="gcard" data-reveal>
         <h3>Universal Integration Layer</h3>
-        <p>Native webhooks for Intune, ManageEngine, NinjaOne, SCCM/MECM, vSphere, Ansible, Puppet, and Chef. ServiceNow and Jira bidirectional sync. Your tools stay. PatchMortem adds the intelligence layer.</p>
-        <div class="tagline">15+ integrations</div>
+        <p>Connectors for Intune, ManageEngine, NinjaOne and Ansible, with ServiceNow and Jira ticket sync. Your tools stay. PatchMortem adds the intelligence layer.</p>
+        <div class="tagline">Works with your existing tools</div>
       </div>
     </div>
   </div>
@@ -568,10 +568,10 @@ nav .nav-links a.active{color:var(--ink2)}
   <div class="section-inner prose-wrap">
     <div class="prose2">
       <h2>Know WHY it failed before you fix it</h2>
-      <p>A 4-stage pipeline &mdash; extraction, vector match, LLM fallback, risk overlay &mdash; matches every failure against 215 known patterns across Windows, RHEL, Ubuntu, Kubernetes, VMware ESXi, SQL Server, and Oracle. Your team sees the root cause at 0.95+ confidence before the rollback starts.</p>
+      <p>A 4-stage pipeline &mdash; extraction, vector match, LLM fallback, risk overlay &mdash; matches every failure against a curated corpus of known patterns across Windows, RHEL, Ubuntu, Kubernetes, VMware ESXi, SQL Server, and Oracle. Your team sees the likely root cause and a confidence score before any rollback is approved.</p>
       <ul>
         <li>4-stage classifier: extraction &rarr; vector match &rarr; LLM fallback &rarr; risk overlay</li>
-        <li>215 patterns across Windows, RHEL, Ubuntu, K8s, ESXi, SQL Server, Oracle</li>
+        <li>Failure patterns across Windows, RHEL, Ubuntu, K8s, ESXi, SQL Server, Oracle</li>
         <li>Confidence score shown to approvers before rollback</li>
       </ul>
 
@@ -584,19 +584,19 @@ nav .nav-links a.active{color:var(--ink2)}
       </ul>
 
       <h2>The right rollback, chosen by risk &mdash; not guesswork</h2>
-      <p>PatchMortem knows the difference between a dev box and a PCI-DSS-scoped production cluster. It executes SNAPSHOT restore, PACKAGE_UNINSTALL, CLUSTER_RESOURCE_REPAIR, KERNEL_ROLLBACK and 60+ other rollback methods based on what the classifier determines &mdash; not what your L2 engineer guesses.</p>
+      <p>PatchMortem knows the difference between a dev box and a PCI-DSS-scoped production cluster. It recommends the right rollback &mdash; snapshot restore, package uninstall or a guided manual procedure &mdash; based on what the classifier determines, and sends it to the right approver. During the pilot phase every rollback runs as a dry run; live execution is switched on after independent security testing.</p>
       <ul>
-        <li>60+ rollback methods, auto-selected by compliance scope</li>
+        <li>Rollback method chosen from asset and compliance scope; dry run during pilot</li>
         <li>Approval tiers adjust automatically for PCI-DSS / RBI / SEBI scope</li>
         <li>Predictive intelligence flags high-risk patch windows pre-emptively</li>
       </ul>
 
       <h2>Works with your existing stack</h2>
-      <p>No rip-and-replace. PatchMortem connects to the patch and config tools your team already uses &mdash; 15+ integrations.</p>
+      <p>No rip-and-replace. PatchMortem connects to the patch and config tools your team already uses.</p>
       <table class="spec-table">
         <tr><td>Patch management</td><td>Microsoft Intune, SCCM / MECM, ManageEngine, NinjaOne</td></tr>
-        <tr><td>Configuration</td><td>Ansible, Puppet, Chef</td></tr>
-        <tr><td>Virtualisation</td><td>VMware vSphere, Kubernetes</td></tr>
+        <tr><td>Configuration</td><td>Ansible</td></tr>
+        <tr><td>Virtualisation</td><td>Failure patterns for VMware ESXi and Kubernetes (no direct vSphere connector yet)</td></tr>
         <tr><td>Operating systems</td><td>Windows Server, RHEL, Ubuntu</td></tr>
         <tr><td>Databases</td><td>SQL Server, Oracle</td></tr>
         <tr><td>ITSM</td><td>ServiceNow and Jira bidirectional sync</td></tr>
@@ -612,7 +612,7 @@ nav .nav-links a.active{color:var(--ink2)}
     <h2>See it working on your environment</h2>
     <p>30-minute live demo on your actual patch management setup. No slides. No vendor pitch.</p>
     <div class="cta-btns">
-      <a class="btn btn-lg btn-on-dark btn-a" href="contact.html" data-pm="trial">Start free trial</a>
+      <a class="btn btn-lg btn-on-dark btn-a" href="contact.html" data-pm="trial">Request a pilot</a>
       <a class="btn btn-lg btn-outline-dark btn-a" href="contact.html" data-pm="demo">Schedule a 1:1 demo</a>
     </div>
   </div>
@@ -628,12 +628,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <span class="footer-logo-txt">Patch<em>Mortem</em></span>
       </div>
       <p class="footer-tagline">Automated patch remediation for Indian enterprise BFSI. Deployed on AWS ap-south-1. RBI, SEBI &amp; IRDAI aligned.</p>
-      <div class="footer-badges">
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">SOC 2</div><div class="footer-badge-back">SOC 2</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">PCI DSS</div><div class="footer-badge-back">PCI DSS</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">HIPAA</div><div class="footer-badge-back">HIPAA</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">RBI 2023</div><div class="footer-badge-back">RBI 2023</div></div></div>
-      </div>
+      <div class="footer-badges"><span style="font-size:12px;opacity:.75">No third-party certifications yet &middot; SOC 2 Type I planned</span></div>
     </div>
     <div class="footer-col">
       <h4>Product</h4>
@@ -650,7 +645,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <ul>
         <li><a href="banking-bfsi.html">Banking &amp; BFSI</a></li>
         <li><a href="msps.html">MSPs</a></li>
-        <li><a href="pricing.html">On-premise</a></li>
+        <li><a href="pricing.html">Private deployment</a></li>
         <!-- <li><a href="contact.html" data-pm="aws">AWS Marketplace</a></li> -->
       </ul>
     </div>
@@ -673,7 +668,7 @@ nav .nav-links a.active{color:var(--ink2)}
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot; <!--AWS Marketplace Partner &middot;--> SOC 2 Type I In Progress</div>
+    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot; <!--AWS Marketplace Partner &middot;--> SOC 2 Type I planned</div>
     <div class="footer-links2">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>

@@ -533,7 +533,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <h2>Why we started</h2>
       <p>Enterprise patch management has a gap: the tools that deploy patches do not handle failures. SCCM, Intune, and Ansible will all tell you a patch failed. None of them tell you why, and none of them will put the server back the way it was.</p>
       <p>In regulated environments &mdash; Indian banks, insurance companies, NBFCs &mdash; that gap has consequences. A failed patch on a production cluster means an outage. An outage during a change window means a compliance finding. A compliance finding means an RBI audit observation. The chain is well understood. The tooling to break it did not exist.</p>
-      <p>We built PatchMortem to close it: automated classification, automated rollback, and a cryptographic audit trail that an RBI inspector can read without logging into your infrastructure.</p>
+      <p>We built PatchMortem to close it: automated classification, approval-gated rollback planning, and a cryptographic audit trail that an RBI inspector can read without logging into your infrastructure.</p>
 
       <h2>What we believe</h2>
       <p>Infrastructure work is judged on the nights it goes wrong. The teams who manage patch estates at Indian banks are not looking for more dashboards &mdash; they are looking for fewer 2am calls. That is what we build for.</p>
@@ -579,12 +579,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <span class="footer-logo-txt">Patch<em>Mortem</em></span>
       </div>
       <p class="footer-tagline">Automated patch remediation for Indian enterprise BFSI. Deployed on AWS ap-south-1. RBI, SEBI &amp; IRDAI aligned.</p>
-      <div class="footer-badges">
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">SOC 2</div><div class="footer-badge-back">SOC 2</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">PCI DSS</div><div class="footer-badge-back">PCI DSS</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">HIPAA</div><div class="footer-badge-back">HIPAA</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">RBI 2023</div><div class="footer-badge-back">RBI 2023</div></div></div>
-      </div>
+      <div class="footer-badges"><span style="font-size:12px;opacity:.75">No third-party certifications yet &middot; SOC 2 Type I planned</span></div>
     </div>
     <div class="footer-col">
       <h4>Product</h4>
@@ -601,7 +596,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <ul>
         <li><a href="banking-bfsi.html">Banking &amp; BFSI</a></li>
         <li><a href="msps.html">MSPs</a></li>
-        <li><a href="pricing.html">On-premise</a></li>
+        <li><a href="pricing.html">Private deployment</a></li>
         <!--<li><a href="contact.html" data-pm="aws">AWS Marketplace</a></li>-->
       </ul>
     </div>
@@ -624,7 +619,7 @@ nav .nav-links a.active{color:var(--ink2)}
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot;<!-- AWS Marketplace Partner &middot;--> SOC 2 Type I In Progress</div>
+    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot;<!-- AWS Marketplace Partner &middot;--> SOC 2 Type I planned</div>
     <div class="footer-links2">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>

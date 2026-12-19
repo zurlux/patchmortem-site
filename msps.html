@@ -557,7 +557,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <div class="gcard" data-reveal>
         <h3>Role-based access across estates</h3>
         <p>RBAC is enforced at the API level. Assign engineers to the clients they support, and keep the approval gate on any action that changes a host &mdash; per estate, per policy.</p>
-        <div class="tagline">SAML &middot; OIDC &middot; RBAC</div>
+        <div class="tagline">RBAC &middot; per-client isolation</div>
       </div>
     </div>
   </div>
@@ -569,7 +569,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <h2>What changes on an MSP shift</h2>
       <table class="spec-table">
         <tr><td>Today</td><td>Failure alert &rarr; engineer logs in &rarr; reads servicing logs &rarr; searches vendor KB &rarr; decides rollback &rarr; executes &rarr; writes up the incident</td></tr>
-        <tr><td>With PatchMortem</td><td>Failure detected &rarr; classified against 215 patterns &rarr; risk tier and cluster role checked &rarr; rollback executed or frozen for approval &rarr; audit record written</td></tr>
+        <tr><td>With PatchMortem</td><td>Failure detected &rarr; classified against a curated failure-pattern corpus &rarr; risk tier and cluster role checked &rarr; rollback plan sent for approval &rarr; audit record written</td></tr>
         <tr><td>Engineer involvement</td><td>Approval where policy requires it, and the cases the classifier flags as unsafe to automate</td></tr>
         <tr><td>Client deliverable</td><td>Compliance export generated from the chain, not assembled by hand at quarter end</td></tr>
       </table>
@@ -578,17 +578,17 @@ nav .nav-links a.active{color:var(--ink2)}
       <p>MSP estates are rarely uniform. PatchMortem detects cluster topology before taking action, across the platforms a mixed book actually contains.</p>
       <ul>
         <li>Windows Failover Clustering &mdash; ACTIVE and PASSIVE roles identified before remediation</li>
-        <li>Pacemaker on Linux &mdash; cluster state validated before any package action</li>
-        <li>SQL Server Always On availability groups &mdash; replica health confirmed</li>
+        <li>Cluster role recorded per asset and shown to approvers before any package action</li>
+        <li>Live cluster-manager checks (Pacemaker, SQL Server Always On) are on the roadmap</li>
         <li>Network Load Balancing &mdash; membership checked before a node leaves service</li>
       </ul>
 
       <h2>Integrations you already run</h2>
-      <p>No rip-and-replace across a client book. PatchMortem connects to the tools each client already uses &mdash; Intune, SCCM/MECM, ManageEngine, NinjaOne, vSphere, Ansible, Puppet, Chef, with ServiceNow and Jira bidirectional sync.</p>
+      <p>No rip-and-replace across a client book. PatchMortem connects to the tools each client already uses &mdash; Intune, ManageEngine, NinjaOne and Ansible, with ServiceNow and Jira ticket sync.</p>
 
       <h2>Commercials</h2>
       <p>MSPs managing multiple client estates are priced separately from single-enterprise plans, because the endpoint counts and the support model are different. Bring us your client book and estate sizes and we will scope it directly.</p>
-      <p>Standard plan detail is on the <a href="pricing.html">pricing page</a>. On-premise deployment is available where a client's policy does not permit telemetry to leave their data centre.</p>
+      <p>Standard plan detail is on the <a href="pricing.html">pricing page</a>. Private deployment for qualifying enterprises can be discussed where a client's policy does not permit telemetry to leave their data centre.</p>
 
       <h2>How to evaluate it</h2>
       <p>Pick one client estate with a known failure history &mdash; typically 25 to 50 servers. Deploy the agent read-only. We triage every failure in their next patch window against their own servicing logs and hand you the root causes, with the rollback we would have run and why.</p>
@@ -618,12 +618,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <span class="footer-logo-txt">Patch<em>Mortem</em></span>
       </div>
       <p class="footer-tagline">Automated patch remediation for Indian enterprise BFSI. Deployed on AWS ap-south-1. RBI, SEBI &amp; IRDAI aligned.</p>
-      <div class="footer-badges">
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">SOC 2</div><div class="footer-badge-back">SOC 2</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">PCI DSS</div><div class="footer-badge-back">PCI DSS</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">HIPAA</div><div class="footer-badge-back">HIPAA</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">RBI 2023</div><div class="footer-badge-back">RBI 2023</div></div></div>
-      </div>
+      <div class="footer-badges"><span style="font-size:12px;opacity:.75">No third-party certifications yet &middot; SOC 2 Type I planned</span></div>
     </div>
     <div class="footer-col">
       <h4>Product</h4>
@@ -640,7 +635,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <ul>
         <li><a href="banking-bfsi.html">Banking &amp; BFSI</a></li>
         <li><a href="msps.html">MSPs</a></li>
-        <li><a href="pricing.html">On-premise</a></li>
+        <li><a href="pricing.html">Private deployment</a></li>
         <!--<li><a href="contact.html" data-pm="aws">AWS Marketplace</a></li>-->
       </ul>
     </div>
@@ -663,7 +658,7 @@ nav .nav-links a.active{color:var(--ink2)}
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot;<!-- AWS Marketplace Partner &middot;--> SOC 2 Type I In Progress</div>
+    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot;<!-- AWS Marketplace Partner &middot;--> SOC 2 Type I planned</div>
     <div class="footer-links2">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>

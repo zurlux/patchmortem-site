@@ -572,7 +572,7 @@ nav .nav-links a.active{color:var(--ink2)}
   <div class="section-inner">
     <div class="eyebrow" data-reveal>Capability comparison</div>
     <h2 class="section-h" data-reveal>What each model can do</h2>
-    <p class="section-p" data-reveal>Both share the same AI classifier, the same 215-pattern corpus, and the same HMAC-SHA256 audit chain. The agent sees more raw signal; agentless needs no endpoint footprint.</p>
+    <p class="section-p" data-reveal>Both share the same AI classifier, the same curated failure-pattern corpus, and the same HMAC-SHA256 audit chain. The agent sees more raw signal; agentless needs no endpoint footprint.</p>
     <div class="cap-wrap" data-reveal>
       <table class="cap-table">
         <thead>
@@ -590,13 +590,13 @@ nav .nav-links a.active{color:var(--ink2)}
         <tr><td>Novel failure pattern capture</td><td class="c"><span class="part">Partial</span> error code only</td><td class="c col-agent"><span class="yes">&#10003;</span> full log context</td></tr>
         <tr><td class="cap-cat" colspan="3">Classification</td></tr>
         <tr><td>AI classification pipeline</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
-        <tr><td>215 known failure patterns</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
+        <tr><td>Curated failure-pattern corpus</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td>Classification confidence</td><td class="c">Good (summarised payload)</td><td class="c col-agent">Higher (full log signal)</td></tr>
         <tr><td>LLM fallback for novel patterns</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td class="cap-cat" colspan="3">Remediation</td></tr>
-        <tr><td>Automated rollback execution</td><td class="c"><span class="part">Partial</span> tool API must support it</td><td class="c col-agent"><span class="yes">&#10003;</span> 60+ rollback methods</td></tr>
+        <tr><td>Rollback planning with approval workflow</td><td class="c"><span class="part">Partial</span> tool API must support it</td><td class="c col-agent"><span class="yes">&#10003;</span> snapshot, uninstall or guided manual</td></tr>
         <tr><td>Human approval workflow</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
-        <tr><td>Cluster-aware rollback</td><td class="c"><span class="part">Partial</span> vSphere API only</td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
+        <tr><td>Cluster role shown to approvers</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td>Remediation sent back to tool</td><td class="c"><span class="yes">&#10003;</span> Intune, ManageEngine, Jira</td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td class="cap-cat" colspan="3">Compliance &amp; audit</td></tr>
         <tr><td>HMAC-SHA256 audit trail</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
@@ -612,7 +612,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <tr><td class="cap-cat" colspan="3">Supported integrations</td></tr>
         <tr><td>Microsoft Intune / SCCM</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td>ManageEngine, NinjaOne</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
-        <tr><td>VMware vSphere</td><td class="c"><span class="yes">&#10003;</span> via vSphere API</td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
+        <tr><td>VMware ESXi failure patterns</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td>ServiceNow / Jira</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td>No existing tool (standalone)</td><td class="c"><span class="no">&mdash;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         </tbody>
@@ -628,18 +628,18 @@ nav .nav-links a.active{color:var(--ink2)}
       <p>Your patch tool already knows when a deployment fails. The webhook integration simply forwards that event. No agent, no endpoint security review, no inbound connection to anything.</p>
       <ol>
         <li><strong>Event fires.</strong> Intune, SCCM, ManageEngine or NinjaOne records a failed patch and posts the event to your PatchMortem webhook endpoint.</li>
-        <li><strong>Classification.</strong> The 4-stage classifier matches the payload against 215 known failure patterns. Confidence is good on a summarised payload; the LLM fallback handles novel cases.</li>
+        <li><strong>Classification.</strong> The 4-stage classifier matches the payload against a curated corpus of known failure patterns. Confidence is good on a summarised payload; the LLM fallback handles novel cases.</li>
         <li><strong>Approval &amp; remediation.</strong> Where your policy requires sign-off, the approval workflow runs. The remediation instruction is sent back through your tool&#39;s API &mdash; Intune, ManageEngine, Jira.</li>
         <li><strong>Audit.</strong> Every step is written to the HMAC-SHA256 chain and is exportable for RBI Section 4.2, the same as the agent path.</li>
       </ol>
-      <div class="callout"><p>The one limit worth stating plainly: agentless rollback is only as capable as your tool&#39;s API. Cluster-aware rollback is available via the vSphere API but not for every platform. Where the tool can&#39;t drive a safe rollback, PatchMortem flags it for a human rather than forcing it.</p></div>
+      <div class="callout"><p>The one limit worth stating plainly: agentless rollback is only as capable as your tool&#39;s API. Where the tool can&#39;t drive a safe rollback, PatchMortem flags it for a human rather than forcing it.</p></div>
 
       <h2>How the agent works</h2>
-      <p>The agent reads failure signals directly from the endpoint&#39;s own logs, so it sees the full context a summarised webhook payload leaves out &mdash; and it can execute 60+ rollback methods without depending on a tool API.</p>
+      <p>The agent reads failure signals directly from the endpoint&#39;s own logs, so it sees the full context a summarised webhook payload leaves out &mdash; and it can plan a rollback without depending on a tool API.</p>
       <ol>
         <li><strong>Capture.</strong> The agent watches Windows Event Log, <span class="mono">yum</span> and <span class="mono">dpkg</span> and captures the full failure signal within ~100&nbsp;ms.</li>
         <li><strong>Classification.</strong> Full log context raises classification confidence above what a summarised payload allows.</li>
-        <li><strong>Remediation.</strong> 60+ rollback methods run directly, with human approval where policy requires it and cluster-awareness built in.</li>
+        <li><strong>Remediation.</strong> Rollback plans (snapshot restore, package uninstall or a guided manual procedure) go to a named approver, with the host&#39;s cluster role shown. Dry run during the pilot phase.</li>
         <li><strong>Audit.</strong> Evidence originates at the endpoint itself, not just the management tool &mdash; a stronger position in front of an inspector.</li>
       </ol>
       <p>The agent initiates outbound connections only. There is no inbound listener and no open port on your estate &mdash; the same posture as the webhook path. Full detail is on the <a href="security.html">security page</a>.</p>
@@ -675,12 +675,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <span class="footer-logo-txt">Patch<em>Mortem</em></span>
       </div>
       <p class="footer-tagline">Automated patch remediation for Indian enterprise BFSI. Deployed on AWS ap-south-1. RBI, SEBI &amp; IRDAI aligned.</p>
-      <div class="footer-badges">
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">SOC 2</div><div class="footer-badge-back">SOC 2</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">PCI DSS</div><div class="footer-badge-back">PCI DSS</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">HIPAA</div><div class="footer-badge-back">HIPAA</div></div></div>
-        <div class="flip-badge"><div class="flip-badge-inner"><div class="footer-badge">RBI 2023</div><div class="footer-badge-back">RBI 2023</div></div></div>
-      </div>
+      <div class="footer-badges"><span style="font-size:12px;opacity:.75">No third-party certifications yet &middot; SOC 2 Type I planned</span></div>
     </div>
     <div class="footer-col">
       <h4>Product</h4>
@@ -697,7 +692,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <ul>
         <li><a href="banking-bfsi.html">Banking &amp; BFSI</a></li>
         <li><a href="msps.html">MSPs</a></li>
-        <li><a href="pricing.html">On-premise</a></li>
+        <li><a href="pricing.html">Private deployment</a></li>
        <!-- <li><a href="contact.html" data-pm="aws">AWS Marketplace</a></li>-->
       </ul>
     </div>
@@ -720,7 +715,7 @@ nav .nav-links a.active{color:var(--ink2)}
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot; <!--AWS Marketplace Partner &middot;--> SOC 2 Type I In Progress</div>
+    <div class="footer-copy">&copy; 2026 Zurlux Technologies Private Limited &middot; CIN: U62013PN2026PTC257274 &middot; GST: 27AADCZ0785F1Z4<br>Registered in Pune, Maharashtra, India &middot; <!--AWS Marketplace Partner &middot;--> SOC 2 Type I planned</div>
     <div class="footer-links2">
       <a href="terms.html">Terms</a>
       <a href="privacy.html">Privacy</a>
