@@ -199,6 +199,10 @@ window.PM_CONFIG = {
         org:    (document.getElementById("f-org")   || {}).value || "",
         size:   (document.getElementById("f-size")  || {}).value || "",
         message:(document.getElementById("f-msg")   || {}).value || "",
+        consent: !!(document.getElementById("f-consent") || {}).checked,
+        marketing_opt_in: !!(document.getElementById("f-updates") || {}).checked,
+        consent_notice_version: "2026-12-23",
+        site:   "patchmortem",
         source: "patchmortem.com" + location.pathname,
         submittedAt: new Date().toISOString()
       };
@@ -211,6 +215,11 @@ window.PM_CONFIG = {
         setNote("That email address does not look right.", "#f85149");
         return;
       }
+      /* DPDP: explicit, unticked consent before we receive anything */
+      if (!data.consent) {
+        setNote("Please tick the box to let us use your details to reply.", "#f85149");
+        return;
+      }
 
       /* --- No endpoint configured: mailto fallback --- */
       if (!C.formEndpoint) {
@@ -218,7 +227,8 @@ window.PM_CONFIG = {
           "Name: "         + data.name    + "\n" +
           "Work email: "   + data.email   + "\n" +
           "Organisation: " + data.org     + "\n" +
-          "Estate size: "  + data.size    + "\n\n" +
+          "Estate size: "  + data.size    + "\n" +
+          "Consent to reply: yes (notice " + data.consent_notice_version + "); product updates: " + (data.marketing_opt_in ? "yes" : "no") + "\n\n" +
           "What breaks on patch night:\n" + data.message + "\n\n" +
           "— sent from " + data.source;
         window.location.href =
