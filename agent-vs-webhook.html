@@ -536,7 +536,7 @@ nav .nav-links a.active{color:var(--ink2)}
   </div>
   <div class="nav-right">
     <a class="btn btn-ghost btn-a" href="contact.html" data-pm="login">Log in</a>
-    <a class="btn btn-primary btn-a" href="contact.html" data-pm="signup">Try for free</a>
+    <a class="btn btn-primary btn-a" href="contact.html" data-pm="signup">Request a pilot</a>
   </div>
 </nav>
 
@@ -555,13 +555,13 @@ nav .nav-links a.active{color:var(--ink2)}
       <div class="gcard" data-reveal>
         <div class="tagline" style="margin-top:0;margin-bottom:10px"><span class="pill pill-web">AGENTLESS</span></div>
         <h3>Webhook integration</h3>
-        <p>Nothing installed on your endpoints. Your existing tool &mdash; Intune, SCCM, ManageEngine, NinjaOne &mdash; sends failure events to PatchMortem over an outbound webhook. Classification and audit happen in the platform; remediation is sent back through your tool&#39;s API.</p>
-        <p style="margin-top:12px"><strong style="color:var(--ink2)">Best when</strong> you already run a patch tool (85&ndash;90% of Indian banks do) and want to be live in a day with zero endpoint changes.</p>
+        <p>Nothing installed on your endpoints. Your patch tool or a short script posts failure events to the PatchMortem webhook API, authenticated with your organisation&#39;s API key. Classification, approval and audit happen in the platform; your team carries out the approved fix with the tools it already uses.</p>
+        <p style="margin-top:12px"><strong style="color:var(--ink2)">Best when</strong> you already run a patch tool that can call a webhook (or can script it) and want no endpoint changes.</p>
       </div>
       <div class="gcard" data-reveal>
         <div class="tagline" style="margin-top:0;margin-bottom:10px"><span class="pill pill-agent">AGENT</span></div>
         <h3>Endpoint agent</h3>
-        <p>A ~15&nbsp;MB signed agent on each endpoint captures failure signals straight from the system logs &mdash; Windows Event Log, <span class="mono">yum</span>, <span class="mono">dpkg</span>. Full log context means higher classification confidence and rollback that doesn&#39;t depend on a tool API.</p>
+        <p>A ~15&nbsp;MB agent on each endpoint captures failure signals straight from the system logs &mdash; Windows Event Log, <span class="mono">yum</span>, <span class="mono">dpkg</span>. Full log context means higher classification confidence and rollback that doesn&#39;t depend on a tool API.</p>
         <p style="margin-top:12px"><strong style="color:var(--ink2)">Best when</strong> you have no existing patch tool, need automated rollback the tool API can&#39;t drive, or want the highest classification accuracy.</p>
       </div>
     </div>
@@ -597,7 +597,7 @@ nav .nav-links a.active{color:var(--ink2)}
         <tr><td>Rollback planning with approval workflow</td><td class="c"><span class="part">Partial</span> tool API must support it</td><td class="c col-agent"><span class="yes">&#10003;</span> snapshot, uninstall or guided manual</td></tr>
         <tr><td>Human approval workflow</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td>Cluster role shown to approvers</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
-        <tr><td>Remediation sent back to tool</td><td class="c"><span class="yes">&#10003;</span> Intune, ManageEngine, Jira</td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
+        <tr><td>Remediation written back to your tool</td><td class="c"><span class="part">Planned</span></td><td class="c col-agent"><span class="part">Planned</span></td></tr>
         <tr><td class="cap-cat" colspan="3">Compliance &amp; audit</td></tr>
         <tr><td>HMAC-SHA256 audit trail</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         <tr><td>RBI IT Framework Section 4.2</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
@@ -607,13 +607,14 @@ nav .nav-links a.active{color:var(--ink2)}
         <tr><td>Software on endpoints</td><td class="c">None</td><td class="c col-agent">~15&nbsp;MB agent binary</td></tr>
         <tr><td>Deployment time</td><td class="c">1 day</td><td class="c col-agent">3&ndash;5 days</td></tr>
         <tr><td>Endpoint security review required</td><td class="c"><span class="no">&mdash;</span></td><td class="c col-agent"><span class="part">Required</span></td></tr>
-        <tr><td>Requires existing patch tool</td><td class="c">Yes</td><td class="c col-agent"><span class="no">&mdash;</span></td></tr>
+        <tr><td>Requires existing patch tool</td><td class="c">A tool or script that can call an API</td><td class="c col-agent"><span class="no">&mdash;</span></td></tr>
         <tr><td>Inbound connections to endpoints</td><td class="c">None</td><td class="c col-agent">None</td></tr>
         <tr><td class="cap-cat" colspan="3">Supported integrations</td></tr>
-        <tr><td>Microsoft Intune / SCCM</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
-        <tr><td>ManageEngine, NinjaOne</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
+        <tr><td>Any tool or script, through the webhook API</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="no">&mdash;</span></td></tr>
+        <tr><td>Microsoft WSUS (read-only)</td><td class="c"><span class="no">&mdash;</span></td><td class="c col-agent"><span class="part">In development</span></td></tr>
+        <tr><td>Native SCCM / MECM, Intune connectors</td><td class="c"><span class="part">Planned</span></td><td class="c col-agent"><span class="part">Planned</span></td></tr>
         <tr><td>VMware ESXi failure patterns</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
-        <tr><td>ServiceNow / Jira</td><td class="c"><span class="yes">&#10003;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
+        <tr><td>ServiceNow / Jira</td><td class="c"><span class="part">Planned</span></td><td class="c col-agent"><span class="part">Planned</span></td></tr>
         <tr><td>No existing tool (standalone)</td><td class="c"><span class="no">&mdash;</span></td><td class="c col-agent"><span class="yes">&#10003;</span></td></tr>
         </tbody>
       </table>
@@ -625,11 +626,11 @@ nav .nav-links a.active{color:var(--ink2)}
   <div class="section-inner prose-wrap">
     <div class="prose2">
       <h2>How the webhook integration works</h2>
-      <p>Your patch tool already knows when a deployment fails. The webhook integration simply forwards that event. No agent, no endpoint security review, no inbound connection to anything.</p>
+      <p>Your patch tool already knows when a deployment fails. The webhook integration forwards that event, from the tool&#39;s own webhook feature or a short script. No agent, no endpoint security review, no inbound connection to anything.</p>
       <ol>
-        <li><strong>Event fires.</strong> Intune, SCCM, ManageEngine or NinjaOne records a failed patch and posts the event to your PatchMortem webhook endpoint.</li>
+        <li><strong>Event fires.</strong> Your patch tool records a failed patch, and its webhook or a small script posts the event to your PatchMortem webhook endpoint.</li>
         <li><strong>Classification.</strong> The 4-stage classifier matches the payload against a curated corpus of known failure patterns. Confidence is good on a summarised payload; the LLM fallback handles novel cases.</li>
-        <li><strong>Approval &amp; remediation.</strong> Where your policy requires sign-off, the approval workflow runs. The remediation instruction is sent back through your tool&#39;s API &mdash; Intune, ManageEngine, Jira.</li>
+        <li><strong>Approval &amp; remediation.</strong> Where your policy requires sign-off, the approval workflow runs. The approved plan is shown in PatchMortem and your team applies it with your own tool. Writing it back to Intune, ServiceNow or Jira directly is planned.</li>
         <li><strong>Audit.</strong> Every step is written to the HMAC-SHA256 chain and is exportable for RBI Section 4.2, the same as the agent path.</li>
       </ol>
       <div class="callout"><p>The one limit worth stating plainly: agentless rollback is only as capable as your tool&#39;s API. Where the tool can&#39;t drive a safe rollback, PatchMortem flags it for a human rather than forcing it.</p></div>
@@ -645,7 +646,7 @@ nav .nav-links a.active{color:var(--ink2)}
       <p>The agent initiates outbound connections only. There is no inbound listener and no open port on your estate &mdash; the same posture as the webhook path. Full detail is on the <a href="security.html">security page</a>.</p>
 
       <h2 id="recommendation">Which should an Indian bank start with?</h2>
-      <div class="callout"><p><strong style="color:var(--ink2)">Start with agentless.</strong> 85&ndash;90% of banks already run Intune, SCCM, or ManageEngine. You can be live in one day with no endpoint changes and no security review of a new binary. Move to the agent later for the estates that need standalone coverage, tool-independent rollback, or the highest classification accuracy &mdash; and run both side by side across a mixed estate.</p></div>
+      <div class="callout"><p><strong style="color:var(--ink2)">Start with agentless</strong> if your patch tool can post a webhook or you can script it: no endpoint changes and no security review of a new binary. Move to the agent later for the estates that need standalone coverage, tool-independent rollback, or the highest classification accuracy &mdash; and run both side by side across a mixed estate.</p></div>
 
       <table class="spec-table">
         <tr><td>Choose agentless when</td><td>You already have a patch tool, want a one-day rollout, and can accept tool-API-bound rollback.</td></tr>

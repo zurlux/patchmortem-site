@@ -511,7 +511,7 @@ nav .nav-links a.active{color:var(--ink2)}
   </div>
   <div class="nav-right">
     <a class="btn btn-ghost btn-a" href="contact.html" data-pm="login">Log in</a>
-    <a class="btn btn-primary btn-a" href="contact.html" data-pm="signup">Try for free</a>
+    <a class="btn btn-primary btn-a" href="contact.html" data-pm="signup">Request a pilot</a>
   </div>
 </nav>
 
@@ -550,8 +550,13 @@ nav .nav-links a.active{color:var(--ink2)}
             <input id="f-website" type="text" name="company_website" tabindex="-1" autocomplete="off">
           </div>
           <div class="fgroup"><label for="f-msg">What breaks on patch night?</label><textarea id="f-msg" placeholder="Tell us about your environment, the failures you see, or the audit requirements you are dealing with."></textarea></div>
-          <button class="btn btn-primary btn-lg" type="submit" id="cbtn">Send enquiry</button>
-          <p id="cnote" style="font-size:12px;color:#3d4868;margin-top:14px;font-family:'IBM Plex Mono',monospace">This form is not connected to a backend yet &mdash; wire it to your mail handler or CRM before go-live.</p>
+          <div class="consent" style="margin:6px 0 18px">
+<p style="font-size:12.5px;color:var(--ink3);line-height:1.6;margin:0">We use these details only to reply to your enquiry and, if you ask, to arrange a pilot. They go to our form and email provider (Google) and are kept for up to 12 months after our last contact, then deleted. You can ask to see, correct or delete them, or withdraw your consent, at <a href="mailto:privacy@zurlux.com">privacy@zurlux.com</a>. Details are in our <a href="privacy.html">Privacy Notice</a>.</p>
+<label style="display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink3);margin-top:8px;line-height:1.5;cursor:pointer"><input type="checkbox" id="f-consent" style="margin-top:3px;flex:none"> <span>I agree to Zurlux Technologies Pvt Ltd using these details to reply to my enquiry, as described above. (Required)</span></label>
+<label style="display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink3);margin-top:8px;line-height:1.5;cursor:pointer"><input type="checkbox" id="f-updates" style="margin-top:3px;flex:none"> <span>Also send me occasional product updates. I can unsubscribe at any time. (Optional)</span></label>
+</div>
+<button class="btn btn-primary btn-lg" type="submit" id="cbtn">Send enquiry</button>
+          <p id="cnote" style="font-size:12px;color:#3d4868;margin-top:14px;font-family:'IBM Plex Mono',monospace">We reply within one business day.</p>
         </form>
       </div>
 
@@ -658,14 +663,6 @@ var nv=document.getElementById('nav');
 window.addEventListener('scroll',function(){ nv.classList.toggle('scrolled', window.scrollY>10); });
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
-</script>
-<script>
-document.getElementById('cform').addEventListener('submit',function(e){
-  e.preventDefault();
-  var n=document.getElementById('cnote');
-  n.textContent='Not sent \u2014 this form has no backend attached yet.';
-  n.style.color='#11a3a3';
-});
 </script>
 <script src="assets/pm-config.js"></script>
 </body>

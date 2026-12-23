@@ -264,7 +264,7 @@ nav.scrolled{height:56px;top:10px;box-shadow:0 24px 60px -18px rgba(0,0,0,.75),0
 .hub-tool{position:absolute;width:74px;height:74px;background:var(--surface);border:1px solid var(--border2);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:var(--sh-md);z-index:1;text-align:center;padding:4px;animation:gentleFloat 4s ease-in-out infinite;transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}
 .hub-tool:hover{box-shadow:var(--sh-lg);border-color:var(--teal);transform:scale(1.08) translateY(-4px)!important;cursor:pointer;z-index:3}
 .hub-tool span{font-size:7.5px;font-weight:700;color:var(--ink3);letter-spacing:.02em;line-height:1.15}
-.hub-tool i{font-size:22px!important;color:var(--teal-h);line-height:1;display:inline-block} -->
+.hub-tool i{font-size:22px!important;color:var(--teal-h);line-height:1;display:inline-block}
 
 
 /* INTEGRATION HUB — surrounding tools with orbital connection lines */
@@ -279,6 +279,14 @@ nav.scrolled{height:56px;top:10px;box-shadow:0 24px 60px -18px rgba(0,0,0,.75),0
 .hub-tool:hover{box-shadow:var(--sh-lg);border-color:var(--teal);transform:scale(1.08) translateY(-4px)!important;cursor:pointer;z-index:3}
 .hub-tool span{font-size:7.5px;font-weight:700;color:var(--ink3);letter-spacing:.02em;line-height:1.15}
 .hub-tool i{font-size:22px!important;color:var(--teal-h);line-height:1;display:inline-block}
+.hub-tool em{font-style:normal;font-size:6.5px;font-weight:600;color:var(--teal);letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.hub-tool.soon{border-style:dashed}
+.hub-tool.planned{border-style:dashed;opacity:.6}
+.hub-tool.planned em{color:var(--ink3)}
+.hub-legend{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--ink3)}
+.hub-legend span{display:inline-flex;align-items:center;gap:7px}
+.hub-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--border2)}
+.hub-legend i.d{border-style:dashed;opacity:.6} -->
 
 
 
@@ -554,7 +562,7 @@ body{overflow-x:clip;max-width:100%}
   </div>
     <div class="nav-right">
     <a class="btn btn-ghost btn-a" href="contact.html" data-pm="login">Log in</a>
-    <a class="btn btn-primary btn-a" href="contact.html" data-pm="signup">Try for free</a>
+    <a class="btn btn-primary btn-a" href="contact.html" data-pm="signup">Request a pilot</a>
   </div>
 </nav>
   
@@ -715,7 +723,7 @@ body{overflow-x:clip;max-width:100%}
     <div class="section-sub" data-reveal class="d2">Your patch management tool reports a failure. PatchMortem takes over. No runbook. No ticket. No 2am call.</div>
     <div class="steps-rail">
       <div class="steps-grid">
-        <div class="step-card" data-reveal="flip" class="d1"><div class="step-num">1</div><div class="step-icon"><i class="ti ti-antenna"></i></div><h3>Signal ingestion</h3><p>The PatchMortem agent captures failure signals from Intune, ManageEngine, NinjaOne, NinjaOne, or your Ansible playbook &#8212; error codes, event logs, failed components, and the raw log excerpt.</p><div class="step-badge sb-blue">POST /api/v1/classify</div></div>
+        <div class="step-card" data-reveal="flip" class="d1"><div class="step-num">1</div><div class="step-icon"><i class="ti ti-antenna"></i></div><h3>Signal ingestion</h3><p>The PatchMortem agent on Windows Server, RHEL or Ubuntu captures each failure &#8212; error codes, event logs, failed components and the raw log excerpt. Any other tool or script can send failures to the webhook API.</p><div class="step-badge sb-blue">POST /api/v1/classify</div></div>
         <div class="step-card" data-reveal="flip" class="d2"><div class="step-num">2</div><div class="step-icon"><i class="ti ti-brain"></i></div><h3>Semantic classification</h3><p>A 4-stage classifier pipeline matches the signal against a curated corpus of known patch failure patterns using vector similarity search, and attaches a confidence score to every match.</p><div class="step-badge sb-amber">CLUSTER_RESOURCE:NODE_EVICTED &#183; 0.947</div></div>
         <div class="step-card" data-reveal="flip" class="d3"><div class="step-num">3</div><div class="step-icon"><i class="ti ti-users"></i></div><h3>Risk-aware action vector</h3><p>Asset risk tier, compliance scope (PCI-DSS, RBI, SEBI), cluster role, and snapshot availability determine who must approve the rollback: a named approver, or the change board for high-risk assets.</p><div class="step-badge sb-red">HIGH risk &#183; CHANGE_BOARD required</div></div>
         <div class="step-card" data-reveal="flip" class="d4"><div class="step-num">4</div><div class="step-icon"><i class="ti ti-rotate"></i></div><h3>Cryptographic audit trail</h3><p>Every decision is written to an HMAC-SHA256 chained audit trail. Tamper-evident, append-only. RBI inspectors can verify the chain end-to-end without accessing your systems.</p><div class="step-badge sb-green">HMAC-SHA256 &#183; block 1,247 &#183; verified</div></div>
@@ -821,7 +829,7 @@ body{overflow-x:clip;max-width:100%}
       <div class="cap-card" data-reveal="bloom" class="d3"><div class="cap-icon" style="background:rgba(217,119,6,.15)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Compliance-Aware Risk Engine</h3><p>Knows the difference between a dev box and a PCI-DSS-scoped production cluster. Automatically adjusts approval tiers, rollback policies, and notification routing based on compliance scope.</p><span class="cap-tag">PCI-DSS &#183; RBI &#183; SEBI &#183; IRDAI</span></div>
       <div class="cap-card" data-reveal="bloom" class="d1"><div class="cap-icon" style="background:rgba(13,128,128,.15)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0faaaa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg></div><h3>Approval-Gated Rollback Engine</h3><p>Recommends snapshot restore, package uninstall or a guided manual procedure based on what the classifier determines, and routes it to a named approver. Dry run during the pilot phase.</p><span class="cap-tag">Human approval on every rollback</span></div>
       <div class="cap-card" data-reveal="bloom" class="d2"><div class="cap-icon" style="background:rgba(139,92,246,.15)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg></div><h3>Predictive Failure Intelligence</h3><p>Analyses patch history, asset topology, and failure patterns to flag high-risk patch windows before they happen. Give your change advisory board real data, not gut feel.</p><span class="cap-tag">Pre-patch risk scoring</span></div>
-      <div class="cap-card" data-reveal="bloom" class="d3"><div class="cap-icon" style="background:rgba(220,38,38,.15)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f87171" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M7 8h10v3a5 5 0 0 1-10 0V8z"/><path d="M12 16v6"/></svg></div><h3>Universal Integration Layer</h3><p>Connectors for Intune, ManageEngine, NinjaOne and Ansible, with ServiceNow and Jira ticket sync. Your tools stay. PatchMortem adds the intelligence layer.</p><span class="cap-tag">Works with your existing tools</span></div>
+      <div class="cap-card" data-reveal="bloom" class="d3"><div class="cap-icon" style="background:rgba(220,38,38,.15)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#f87171" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M7 8h10v3a5 5 0 0 1-10 0V8z"/><path d="M12 16v6"/></svg></div><h3>Agent and webhook API</h3><p>An outbound-only agent for Windows Server, RHEL and Ubuntu, and a webhook API any tool or script can call. A read-only WSUS connector is in development; SCCM, Intune, ServiceNow and Jira are planned.</p><span class="cap-tag">Your tools stay</span></div>
     </div>
   </div>
 </section>
@@ -831,7 +839,7 @@ body{overflow-x:clip;max-width:100%}
   <div class="section-inner" style="text-align:center">
     <div class="eyebrow" data-reveal>Integrations</div>
     <div class="section-h" data-reveal class="d1">Works with your existing stack</div>
-    <div class="section-p" data-reveal class="d2" style="margin:0 auto">No rip-and-replace. PatchMortem connects to the patch and config tools your team already uses.</div>
+    <div class="section-p" data-reveal class="d2" style="margin:0 auto">No rip-and-replace. Today PatchMortem works through its own agent and a webhook API that any tool or script can call. Native connectors for the patch and ITSM tools you already run are on the way.</div>
     <div class="hub-wrap">
       <svg class="hub-lines" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" fill="none">
   <defs>
@@ -887,16 +895,17 @@ body{overflow-x:clip;max-width:100%}
     
   <span class="hub-lbl">PATCHMORTEM</span>
 </div>
-      <div class="hub-tool" style="left:43.83%;top:5.17%;animation-delay:0.00s"><i class="ti ti-brand-windows"></i><span>Intune</span></div>
-      <div class="hub-tool" style="left:63.17%;top:10.35%;animation-delay:0.35s"><i class="ti ti-settings"></i><span>SCCM / MECM</span></div>
-      <div class="hub-tool" style="left:82.50%;top:43.83%;animation-delay:1.05s"><i class="ti ti-shield-bolt"></i><span>NinjaOne</span></div>
-      <div class="hub-tool" style="left:77.32%;top:63.17%;animation-delay:1.40s"><i class="ti ti-tool"></i><span>ManageEngine</span></div>
-      <div class="hub-tool" style="left:63.17%;top:77.32%;animation-delay:1.75s"><i class="ti ti-brand-ansible"></i><span>Ansible</span></div>
-      <div class="hub-tool" style="left:10.35%;top:63.17%;animation-delay:2.80s"><i class="ti ti-ticket"></i><span>ServiceNow</span></div>
-      <div class="hub-tool" style="left:5.17%;top:43.83%;animation-delay:3.15s"><i class="ti ti-layout-kanban"></i><span>Jira</span></div>
-      <div class="hub-tool" style="left:10.35%;top:24.50%;animation-delay:3.50s"><i class="ti ti-hexagon"></i><span>Kubernetes</span></div>
-      <div class="hub-tool" style="left:24.50%;top:10.35%;animation-delay:3.85s"><i class="ti ti-brand-ubuntu"></i><span>RHEL / Ubuntu</span></div>
+      <div class="hub-tool" style="left:43.83%;top:5.17%;animation-delay:0.00s"><i class="ti ti-brand-windows"></i><span>Windows Server agent</span></div>
+      <div class="hub-tool soon" style="left:63.17%;top:10.35%;animation-delay:0.35s"><i class="ti ti-server"></i><span>WSUS</span><em>In development</em></div>
+      <div class="hub-tool" style="left:82.50%;top:43.83%;animation-delay:1.05s"><i class="ti ti-webhook"></i><span>Webhook API</span></div>
+      <div class="hub-tool" style="left:77.32%;top:63.17%;animation-delay:1.40s"><i class="ti ti-mail"></i><span>Email alerts</span></div>
+      <div class="hub-tool planned" style="left:63.17%;top:77.32%;animation-delay:1.75s"><i class="ti ti-settings"></i><span>SCCM / MECM</span><em>Planned</em></div>
+      <div class="hub-tool planned" style="left:10.35%;top:63.17%;animation-delay:2.80s"><i class="ti ti-ticket"></i><span>ServiceNow</span><em>Planned</em></div>
+      <div class="hub-tool planned" style="left:5.17%;top:43.83%;animation-delay:3.15s"><i class="ti ti-layout-kanban"></i><span>Jira</span><em>Planned</em></div>
+      <div class="hub-tool planned" style="left:10.35%;top:24.50%;animation-delay:3.50s"><i class="ti ti-device-laptop"></i><span>Intune</span><em>Planned</em></div>
+      <div class="hub-tool" style="left:24.50%;top:10.35%;animation-delay:3.85s"><i class="ti ti-brand-ubuntu"></i><span>RHEL / Ubuntu agent</span></div>
     </div>
+    <div class="hub-legend"><span><i></i>Available now</span><span><i class="d"></i>In development or planned</span></div>
   </div>
 </section>
 
@@ -1040,9 +1049,9 @@ body{overflow-x:clip;max-width:100%}
     
    
     <div class="pricing-grid">
-      <div class="pc d1" data-reveal="flip"><div class="pc-name">Starter</div><div class="pc-price"><span class="amt-mo">&#8377;99,999</span><span class="amt-yr" style="display:none">&#8377;9,99,999</span></div><div class="pc-unit">per <span class="per-unit">month</span> &#183; up to 500 endpoints</div><ul class="pc-feats"><li><i class="ti ti-check"></i>Semantic patch-failure classification</li><li><i class="ti ti-check"></i>Rollback planning with approval workflow</li><li><i class="ti ti-check"></i>HMAC audit trail &#183; 365-day retention</li><li><i class="ti ti-check"></i>Intune, ManageEngine, NinjaOne</li><li>Email alerts</li>
+      <div class="pc d1" data-reveal="flip"><div class="pc-name">Starter</div><div class="pc-price"><span class="amt-mo">&#8377;99,999</span><span class="amt-yr" style="display:none">&#8377;9,99,999</span></div><div class="pc-unit">per <span class="per-unit">month</span> &#183; up to 500 endpoints</div><ul class="pc-feats"><li><i class="ti ti-check"></i>Semantic patch-failure classification</li><li><i class="ti ti-check"></i>Rollback planning with approval workflow</li><li><i class="ti ti-check"></i>HMAC audit trail &#183; 365-day retention</li><li><i class="ti ti-check"></i>Agent and webhook API</li><li>Email alerts</li>
           <li>Standard support (business hours)</li></ul><a class="btn btn-primary btn-a" href="contact.html" data-pm="trial">Request a pilot</a></div>
-      <div class="pc pop d2" data-reveal="flip"><div class="pop-badge">Most popular</div><div class="pc-name">Enterprise</div><div class="pc-price"><span class="amt-mo">&#8377;2,99,999</span><span class="amt-yr" style="display:none">&#8377;29,99,999</span></div><div class="pc-unit">per <span class="per-unit">month</span> &#183; up to 2,000 endpoints</div><ul class="pc-feats"><li><i class="ti ti-check"></i>Everything in Starter</li><li><i class="ti ti-check"></i>Predictive failure intelligence</li><li><i class="ti ti-check"></i>Compliance reporting &#183; RBI, PCI-DSS, SEBI</li><li><i class="ti ti-check"></i>VMware ESXi and Kubernetes failure patterns</li><li><i class="ti ti-check"></i>ServiceNow / Jira sync &#183; RBAC</li><li>Role-based access control</li>
+      <div class="pc pop d2" data-reveal="flip"><div class="pop-badge">Most popular</div><div class="pc-name">Enterprise</div><div class="pc-price"><span class="amt-mo">&#8377;2,99,999</span><span class="amt-yr" style="display:none">&#8377;29,99,999</span></div><div class="pc-unit">per <span class="per-unit">month</span> &#183; up to 2,000 endpoints</div><ul class="pc-feats"><li><i class="ti ti-check"></i>Everything in Starter</li><li><i class="ti ti-check"></i>Predictive failure intelligence</li><li><i class="ti ti-check"></i>Compliance reporting &#183; RBI, PCI-DSS, SEBI</li><li><i class="ti ti-check"></i>VMware ESXi and Kubernetes failure patterns</li><li><i class="ti ti-check"></i>Role-based access control</li><li>Role-based access control</li>
           <li>Dedicated success manager</li>
           <li>24×7 priority support</li></ul><a class="btn btn-primary btn-a" href="contact.html" data-pm="trial">Request a pilot</a></div>
       <div class="pc d3" data-reveal="flip"><div class="pc-name">Elite</div><div class="pc-price" style="font-size:32px;padding-top:4px">Custom</div><div class="pc-unit">contact us for pricing &#183; unlimited endpoints</div><ul class="pc-feats"><li><i class="ti ti-check"></i>Everything in Enterprise</li><li><i class="ti ti-check"></i>Private deployment for qualifying enterprises (on request)</li><li><i class="ti ti-check"></i>Custom compliance frameworks</li><li><i class="ti ti-check"></i>Custom integrations</li><li><i class="ti ti-check"></i>SLA-backed uptime &#183; dedicated engineering</li><li><i class="ti ti-check"></i>VAPT report sharing (once available)</li>
